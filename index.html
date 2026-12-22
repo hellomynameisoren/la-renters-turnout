@@ -6,62 +6,63 @@
 <title>Raman, renters and turnout by precinct</title>
 <meta name="description" content="Three synced precinct maps of the 2026 Los Angeles mayoral runoff between Nithya Raman and Karen Bass: who won and by how much, the share of homes that are rented, and the change in votes cast since 2022. Pan, zoom or hover one map and the others follow. Click a council district for a line chart of votes cast by precinct renter share in 2022 and 2026. An election results map and turnout analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef1f2);--sec:light-dark(#4b4b48,#b4bcc0);--mut:light-dark(#7d7c77,#8a959b);--rule:light-dark(#d9dcdd,#2a3a42);--panel:light-dark(#e3ecf0,#182730);--slate:#2e6f8e;--red:#e3120b;--blue:#2a78d6;--orng:#eb6834}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fdf3ea;--ink:#1b2733;--sec:#5b6b7a;--mut:#5b6b7a;--rule:#e6d8ca;--line:#8b8f92;--nd:#d3cdc6;--y22:#8a6bb8;--y26:#3f8f4f;--head:"Barlow Semi Condensed","Barlow",system-ui,sans-serif}
+/* Look: "Chart style guide" for The Future Is LA. Cream in both light and dark viewers. */
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.stripe{height:9px;background:linear-gradient(90deg,#48286e,#c94f8a 55%,#ff9552)}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0}
 .wrap{max-width:1360px;margin:0 auto;padding:0 18px}
 button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--bg)}
-.seg button{border:0;background:transparent;color:var(--ink);padding:9px 13px;min-height:40px;font-size:14px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;color:var(--ink);padding:9px 13px;min-height:40px;font-size:16px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 4px 18px rgba(0,0,0,.14);padding:9px 11px;font-size:13px;line-height:1.4;width:max-content;max-width:300px;display:none;z-index:3}
-.tip h4{margin:0 0 4px;font:600 14px Inter,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:9px 11px;font-size:15px;line-height:1.4;width:max-content;max-width:300px;display:none;z-index:3}
+.tip h4{margin:0 0 4px;font:600 18px/1.2 var(--head)}
 .tip table{border-collapse:collapse;width:100%}
 .tip td{padding:1px 0;vertical-align:top}.tip td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="stripe"></div>
 
 <style>
-header.wrap{padding-top:22px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
-.tab{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;margin-bottom:12px}
-h1{font-size:clamp(30px,4.4vw,46px);max-width:30ch}
-.dek{color:var(--sec);margin:10px 0 0;max-width:78ch}
+header.wrap{padding-top:24px;padding-bottom:10px}
+h1{font-size:clamp(30px,4vw,46px)}
+.dek{color:var(--sec);margin:8px 0 0;max-width:78ch;font-size:18px;line-height:1.4}
 </style>
 <header class="wrap">
-  <div class="tab">LA mayoral runoff · Nov. 3, 2026</div>
   <h1>Raman, renters and turnout, precinct by precinct</h1>
-  <p class="dek">Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see its votes cast by renter share below.</p>
+  <p class="dek">LA mayoral runoff, Nov. 3, 2026. Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see its votes cast by renter share below.</p>
 </header>
 
 <style>
 .maps{position:relative;padding-top:14px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
-.bar .zb{width:40px;height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:20px;border-radius:6px}
-.bar .rs{border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-height:40px;padding:0 13px;border-radius:6px;font-size:14px}
+.bar .zb{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;border-radius:6px}
+.bar .rs{border:1px solid var(--line);background:#fff;color:var(--ink);min-height:40px;padding:0 13px;font-size:16px;border-radius:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
-.mp h3{font-size:21px}
-.mp .sub{font-size:13px;color:var(--sec);margin:2px 0 6px;line-height:1.35}
-.mapbox{position:relative;border:1px solid var(--rule);touch-action:none}
+.mp h3{font-size:24px}
+.mp .sub{font-size:16px;color:var(--sec);margin:2px 0 6px;line-height:1.35}
+.mapbox{position:relative;overflow:hidden;touch-action:none}
 .mapbox svg{display:block;width:100%}
 .mapbox .p{stroke:var(--bg);stroke-width:.35;vector-effect:non-scaling-stroke}
-.mapbox .p.nd{fill:light-dark(#ecebe6,#24323a)}
+.mapbox .p.nd{fill:var(--nd)}
 .mapbox .df{stroke:var(--bg);stroke-width:1;vector-effect:non-scaling-stroke}
-.mapbox .dl{fill:none;stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
-.mapbox .sel{fill:none;stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+.mapbox .dl{fill:none;stroke:var(--ink);stroke-width:1.4;vector-effect:non-scaling-stroke;pointer-events:none;stroke-linejoin:round}
+.mapbox .sel,.mapbox .selc{fill:none;stroke-linejoin:round;stroke:var(--ink);stroke-width:3.2;vector-effect:non-scaling-stroke;pointer-events:none}
+.mapbox .selc,.mapbox .dl.c{stroke:var(--bg);stroke-width:7}.mapbox .dl.c{stroke-width:3.4}
 .mapbox .hov{fill:none;stroke:var(--ink);stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none}
-.mapbox .lab{font:700 11.5px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sec);font-size:14px}
-.leg{margin-top:7px;font-size:12.5px;color:var(--sec)}
+.mapbox .lab{font:600 17px var(--head);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none;text-anchor:middle;dominant-baseline:middle}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--sec);font-size:16px}
+.leg{margin-top:7px;font-size:15px;color:var(--sec)}
 .leg svg{display:block;max-width:100%}
-.leg text{font:11.5px Inter,sans-serif;fill:var(--sec)}
+.leg text{font:500 14px Barlow,sans-serif;fill:var(--sec)}
 </style>
 <section class="wrap maps" id="maps">
   <div class="bar">
@@ -74,26 +75,26 @@ h1{font-size:clamp(30px,4.4vw,46px);max-width:30ch}
 </section>
 
 <style>
-.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-top:22px;padding-top:18px;padding-bottom:22px;background:var(--panel)}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding-top:24px;padding-bottom:26px}
+.band{--bg:#fff;background:var(--bg);margin-top:26px;border:solid var(--rule);border-width:1px 0}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
 .dpick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
-.dpick button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-width:42px;min-height:40px;padding:6px 8px;font-size:14px;border-radius:5px}
-.dpick button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dpick button{border:1px solid var(--line);background:#fdf3ea;color:var(--ink);min-width:42px;min-height:40px;padding:6px 8px;font-size:16px;border-radius:5px}
+.dpick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .dpick .all{padding:6px 12px}
-.lower h2{font-size:30px}
+.lower h2{font-size:33px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:12px 0 4px}
 .stats div{border-top:1px solid var(--rule);padding-top:6px}
-.stats b{display:block;font:600 22px/1.15 "Source Serif 4",Georgia,serif}
-.stats span{font-size:13px;color:var(--sec);line-height:1.3;display:block}
-.ctitle{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:4px 0 4px}
-.csub{font-size:14px;color:var(--sec);margin:0 0 6px;line-height:1.4}
-.cbox{position:relative;background:var(--bg);padding:6px 4px 2px}
+.stats b{display:block;font:600 29px/1.1 var(--head)}
+.stats span{font-size:15px;color:var(--sec);line-height:1.3;display:block}
+.ctitle{font:600 clamp(26px,2.6vw,33px)/1.12 var(--head);margin:0 0 6px;text-wrap:balance}
+.csub{font-size:clamp(17px,1.6vw,20px);color:var(--sec);margin:0 0 10px;line-height:1.4}
+.cbox{position:relative;padding:6px 0 2px}
 #chart{display:block;width:100%}
-#chart text{font:12px Inter,sans-serif}
-.cnote{font-size:12.5px;color:var(--mut);margin:8px 0 0;line-height:1.45}
+.cnote{font-size:15px;color:var(--mut);margin:8px 0 0;line-height:1.45}
 </style>
-<div style="background:var(--panel)">
-<section class="wrap lower">
+<div class="band"><div class="wrap">
+<section class="lower">
   <div>
     <div class="dpick" id="dpick" role="group" aria-label="Choose a council district"></div>
     <h2 id="dname">Citywide</h2>
@@ -106,11 +107,12 @@ h1{font-size:clamp(30px,4.4vw,46px);max-width:30ch}
     <p class="cnote" id="cnote"></p>
   </div>
 </section>
-</div>
+</div></div>
 
 <style>
-.notes{padding:16px 18px 36px;font-size:13.5px;color:var(--sec)}
-.notes h3{font-size:19px;color:var(--ink);margin-bottom:6px}
+.notes{padding:0 18px 30px;font-size:15px;color:var(--sec)}
+.notes h3{font-size:24px;color:var(--ink);margin-bottom:6px;padding-top:22px}
+.logo{display:block;width:min(300px,60%);height:auto;margin:18px 0 0 auto}
 .notes p{margin:0 0 8px;max-width:95ch}
 </style>
 <section class="wrap notes">
@@ -119,6 +121,7 @@ h1{font-size:clamp(30px,4.4vw,46px);max-width:30ch}
   <p><b>Votes cast chart:</b> votes for either mayoral candidate in each runoff. Precincts are sorted by renter share and split into fifths of the area's 2026 registered voters; each point is placed at the group's average renter share. Citywide, precincts are kept whole, so the fifths are nearly equal (442,000 to 446,000 registered voters each). Districts have only 31–54 precincts, so whole precincts would make uneven groups; there, a precinct on the line between two fifths is divided between them in proportion to its registered voters, giving each fifth exactly the same number. That assumes a divided precinct's voters are alike throughout.</p>
   <p><b>Turnout:</b> votes for either candidate divided by registered voters in the same election (2022: Statewide Database registration by 2020 census block; 2026: November registration from the county's final precinct report). Turnout per registered voter depends on how up to date the rolls are: in 2026, registered voters equaled about 98% of adult citizens in owner-majority precincts and 87% in renter-majority ones, which points to outdated records, Census undercounts of adult citizens, or both. Measured per adult citizen instead, the turnout gap between owner- and renter-majority precincts is larger in every year: about 9.5 points in 2026 (ballots cast; Census estimates of adult citizens for 2020–24), against 4.0 per registered voter.</p>
   <p><b>Council districts:</b> 2021 boundaries from LA County GIS. Each precinct is assigned to the district containing an interior point of the precinct; district outlines on the maps are drawn from the precincts. 20 precincts with fewer than 50 registered voters or occupied homes are shown in gray and left out of all figures.</p>
+  <img class="logo" src="logo.png" width="800" height="115" alt="The Future Is LA">
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -130,11 +133,13 @@ const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
 const sgn = (v, d = 0) => { const r = +(v * 100).toFixed(d); return (r > 0 ? '+' : r < 0 ? '−' : '±') + Math.abs(r).toFixed(d) + '%'; };
 const num = v => Math.round(v).toLocaleString('en-US');
 
-const RAMAN = ['#d3ecd3', '#97d09c', '#4fae62', '#22813c'];
-const BASS = ['#e8def4', '#c6ace3', '#9b73cb', '#653899'];
-// Essay chart colors: orange = owner-majority, blue = renter-majority.
-const RENT = ['#874a0c', '#c2741c', '#e0a868', '#86b3ea', '#2a78d6', '#154a8f'], RB = [.2, .35, .5, .65, .8];
-const CHG = ['#6a6a6a', '#c2c2c2', '#cbebef', '#7fcbd4', '#2c98a6', '#0a5663'];
+// Raman green, Bass purple.
+const RAMAN = ['#d2e5d1', '#94c49b', '#3f8f4f', '#24592f'];
+const BASS = ['#e2d8ee', '#c0abdb', '#8a6bb8', '#573c85'];
+// Essay chart colors: red = owner-majority, blue = renter-majority.
+const RENT = ['#b4544a', '#dc9a90', '#efcbc4', '#a9c9ea', '#6fa3d6', '#1f5a96'], RB = [.2, .35, .5, .65, .8];
+// Gray = fewer votes than in 2022; a hue used by no other map or line = more.
+const CHG = ['#62676c', '#a6abaf', '#f0dba6', '#ddb350', '#b07f1c', '#6b4a0e'];
 const MB = [.1, .2, .3], CB = [-.1, 0, .15, .3, .5];
 const bin = (v, b) => { let i = 0; while (i < b.length && v >= b[i]) i++; return i; };
 const resColor = m => m >= 0 ? RAMAN[bin(m, MB)] : BASS[bin(-m, MB)];
@@ -185,16 +190,16 @@ function rowsT(rows) { return `<table>${rows.map(r => `<tr><td>${r[0]}</td><td>$
 // ---------- the three maps ----------
 function buildShells() {
   const legs = [
-    () => { const w = 28; return `<svg width="${8 * w + 6}" height="32" viewBox="0 0 ${8 * w + 6} 32">` +
-      BASS.slice().reverse().map((c, i) => `<rect x="${i * w}" width="${w}" height="13" fill="${c}"/>`).join('') +
-      RAMAN.map((c, i) => `<rect x="${4 * w + 6 + i * w}" width="${w}" height="13" fill="${c}"/>`).join('') +
-      `<text x="0" y="27">Bass +30</text><text x="${4 * w + 3}" y="27" text-anchor="middle">0</text><text x="${8 * w + 6}" y="27" text-anchor="end">Raman +30</text></svg>Steps of 10 points.`; },
-    () => { const w = 40; return `<svg width="${6 * w + 24}" height="32" viewBox="-4 0 ${6 * w + 24} 32">` +
-      RENT.map((c, i) => `<rect x="${i * w}" width="${w}" height="13" fill="${c}"/>`).join('') +
-      [0, ...RB, 1].map((v, i) => `<text x="${i * w}" y="27" text-anchor="${i ? 'middle' : 'start'}">${pct(v)}</text>`).join('') + '</svg>Orange: mostly owners. Blue: mostly renters.'; },
-    () => { const w = 40; return `<svg width="${6 * w + 8}" height="32" viewBox="-4 0 ${6 * w + 8} 32">` +
-      CHG.map((c, i) => `<rect x="${i * w}" width="${w}" height="13" fill="${c}"/>`).join('') +
-      ['−10%', '0', '+15%', '+30%', '+50%'].map((l, i) => `<text x="${(i + 1) * w}" y="27" text-anchor="middle">${l}</text>`).join('') + '</svg>Gray: fewer votes than in 2022. Teal: more.'; },
+    () => { const w = 28; return `<svg width="${8 * w + 6}" height="36" viewBox="0 0 ${8 * w + 6} 36">` +
+      BASS.slice().reverse().map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
+      RAMAN.map((c, i) => `<rect x="${4 * w + 6 + i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
+      `<text x="0" y="31">Bass +30</text><text x="${4 * w + 3}" y="31" text-anchor="middle">0</text><text x="${8 * w + 6}" y="31" text-anchor="end">Raman +30</text></svg>Steps of 10 points.`; },
+    () => { const w = 40; return `<svg width="${6 * w + 24}" height="36" viewBox="-4 0 ${6 * w + 24} 36">` +
+      RENT.map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
+      [0, ...RB, 1].map((v, i) => `<text x="${i * w}" y="31" text-anchor="${i ? 'middle' : 'start'}">${pct(v)}</text>`).join('') + '</svg>Red: mostly owners. Blue: mostly renters.'; },
+    () => { const w = 40; return `<svg width="${6 * w + 8}" height="36" viewBox="-4 0 ${6 * w + 8} 36">` +
+      CHG.map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
+      ['−10%', '0', '+15%', '+30%', '+50%'].map((l, i) => `<text x="${(i + 1) * w}" y="31" text-anchor="middle">${l}</text>`).join('') + '</svg>Gray: fewer votes than in 2022. Gold: more.'; },
   ];
   $('grid').innerHTML = MAPS.map((m, i) => `<figure class="mp" style="margin:0"><h3>${m.t}</h3><p class="sub">${m.s}</p>
     <div class="mapbox" id="mb${i}"><svg role="img" aria-label="${m.t} by precinct"></svg><div class="loading">Loading map…</div></div><div class="leg">${legs[i]()}</div></figure>`).join('');
@@ -223,10 +228,11 @@ function drawMaps() {
       .on('pointermove', (e, f) => hoverD(e, f)).on('pointerleave', hideTip)
       .on('click', (e, f) => { hoverD(e, f); select(f.properties.d, true); });
     m.dl = m.g.append('g');
+    m.dl.append('path').attr('class', 'dl c').attr('d', mesh1);
     m.dl.append('path').attr('class', 'dl').attr('d', mesh1);
     m.dl.append('path').attr('class', 'dl').attr('d', mesh2);
     m.hov = m.g.append('path').attr('class', 'hov');
-    m.sel = m.g.append('path').attr('class', 'sel');
+    m.sel = m.g.append('g'); m.sel.append('path').attr('class', 'selc'); m.sel.append('path').attr('class', 'sel');
     m.lab = svg.append('g');
     m.lab.selectAll('text').data(distF.features).join('text').attr('class', 'lab').text(f => f.properties.d);
     m.zoom = d3.zoom().scaleExtent([1, 14]).translateExtent([[-W * .2, -H * .2], [W * 1.2, H * 1.2]])
@@ -301,7 +307,7 @@ function setSel(d, doZoom) {
   sel = d;
   document.querySelectorAll('#dpick button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === d));
   const f = distF.features.find(x => x.properties.d === d), sp = f ? path(f) : null;
-  MAPS.forEach(m => m.sel && m.sel.attr('d', sp));
+  MAPS.forEach(m => m.sel && m.sel.selectAll('path').attr('d', sp));
   if (doZoom) {
     let t = d3.zoomIdentity;
     if (f) {
@@ -335,57 +341,63 @@ function panel() {
 function chart(rows, where) {
   const G = (sel ? splitGroups : wholeGroups)(rows, FIFTHS), y22 = g => g.v22, y26 = g => g.v26;
   const a = G[0], z = G[G.length - 1];
-  $('ctitle').textContent = 'Votes cast by precinct renter share, ' + (sel ? where : 'LA') + ', 2022 and 2026 runoffs';
-  $('csub').textContent = `From the most owner-heavy fifth of registered voters to the most renter-heavy: votes for mayor changed ${sgn(a.chg)} to ${sgn(z.chg)} from 2022 to 2026.`;
-  $('cnote').textContent = `Each point is one fifth of ${sel ? 'the district\'s' : 'the city\'s'} 2026 registered voters (${sel ? num(a.reg26) : 'about ' + num(Math.round(d3.mean(G, g => g.reg26) / 1000) * 1000)} each), ordered by their precinct's renter share, placed at the group's average renter share. ` +
+  const verb = v => { const n = Math.round(v * 100); return n > 0 ? `rose ${n}%` : n < 0 ? `fell ${-n}%` : 'held steady'; };
+  const va = verb(a.chg), vz = verb(z.chg), drop22 = a.v22 - z.v22, drop26 = a.v26 - z.v26;
+  $('ctitle').textContent = !sel && drop26 < drop22 / 2
+    ? 'The dropoff in votes from owner-heavy to renter-heavy precincts shrank by more than half'
+    : `Votes ${va} in ${sel ? `District ${sel}` : 'LA'}’s most owner-heavy fifth ${va.slice(0, 4) === vz.slice(0, 4) ? 'and ' + vz.replace(/^(rose|fell) /, '') : 'but ' + vz} in its most renter-heavy`;
+  $('csub').textContent = `Votes for mayor in each fifth of ${sel ? `District ${sel}` : 'LA'}’s registered voters, 2022 and 2026 runoffs`;
+  $('cnote').textContent = (sel ? '' : `From 2022 to 2026, votes changed ${sgn(a.chg)} in the most owner-heavy fifth and ${sgn(z.chg)} in the most renter-heavy. `) + `Each point is one fifth of ${sel ? 'the district\'s' : 'the city\'s'} 2026 registered voters (${sel ? num(a.reg26) : 'about ' + num(Math.round(d3.mean(G, g => g.reg26) / 1000) * 1000)} each), ordered by their precinct's renter share, placed at the group's average renter share. ` +
     (sel ? 'Precincts on the line between two fifths are divided between them. ' : 'Precincts are kept whole. ') + 'Votes = votes for either mayoral candidate; includes growth from new registrations.' +
     (sel ? ` This district has ${rows.length} precincts.` : '');
 
-  const el = $('chart'), w = el.parentNode.clientWidth - 8, narrow = w < 470;
-  const m = {l: 46, r: narrow ? 70 : 132, t: 14, b: 44}, h = Math.round(Math.min(Math.max(w * .5, 280), 430));
+  const el = $('chart'), w = el.parentNode.clientWidth, narrow = w < 560;
+  const f = Math.max(.72, Math.min(1, w / 800)), px = n => (n * f).toFixed(1) + 'px';
+  const AX = `500 ${px(20)} Barlow,sans-serif`, NAME = `500 ${px(21)} Barlow,sans-serif`, HEAD = '"Barlow Semi Condensed",Barlow,sans-serif';
+  const NUM = `600 ${px(24)} ${HEAD}`, KEY = `600 ${px(29)} ${HEAD}`;
+  const m = {l: 58 * f, r: narrow ? 74 : 208 * f, t: 16, b: 66 * f}, h = Math.round(Math.min(Math.max(w * .56, 320), 480));
   const s = d3.select(el).attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`);
   s.selectAll('*').remove();
   const x = d3.scaleLinear([0, 1], [m.l, w - m.r]);
   const lo = d3.min(G, g => Math.min(y22(g), y26(g))), hi = d3.max(G, g => Math.max(y22(g), y26(g)));
   const pad = (hi - lo) * .18 || .05;
   const y = d3.scaleLinear([Math.max(0, lo - pad), hi + pad], [h - m.b, m.t]).nice(5);
-  const fmt = v => v >= 1e5 ? Math.round(v / 1e3) + 'K' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(Math.round(v));
+  const fmt = v => v >= 1e5 ? Math.round(v / 1e3) + 'k' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.round(v));
   const ax = s.append('g');
-  ax.selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--rule)');
-  ax.selectAll('text.y').data(y.ticks(5)).join('text').attr('x', m.l - 6).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').attr('fill', 'var(--mut)').text(fmt);
-  ax.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', h - m.b).attr('y2', h - m.b).attr('stroke', 'var(--mut)');
-  ax.selectAll('text.x').data([0, .2, .4, .6, .8, 1]).join('text').attr('x', x).attr('y', h - m.b + 16).attr('text-anchor', 'middle').attr('fill', 'var(--mut)').text(v => pct(v));
-  ax.append('text').attr('x', (m.l + w - m.r) / 2).attr('y', h - 6).attr('text-anchor', 'middle').attr('fill', 'var(--sec)').text('Share of occupied homes that are rented');
-  s.append('path').datum(G).attr('fill', 'var(--blue)').attr('opacity', .11)
+  ax.selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--rule)').attr('stroke-width', 1.5);
+  ax.selectAll('text.y').data(y.ticks(5)).join('text').style('font', AX).attr('x', m.l - 10).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').attr('fill', 'var(--mut)').text(fmt);
+  if (y.domain()[0] === 0) ax.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', h - m.b).attr('y2', h - m.b).attr('stroke', 'var(--line)').attr('stroke-width', 1.5);
+  ax.selectAll('text.x').data([0, .2, .4, .6, .8, 1]).join('text').attr('x', x).style('font', AX).attr('y', h - m.b + 25 * f).attr('text-anchor', 'middle').attr('fill', 'var(--mut)').text(v => pct(v));
+  ax.append('text').attr('x', (m.l + w - m.r) / 2).style('font', NAME).attr('y', h - 8).attr('text-anchor', 'middle').attr('fill', 'var(--ink)').text('Share of homes that are rented');
+  s.append('path').datum(G).attr('fill', 'var(--y26)').attr('opacity', .16)
     .attr('d', d3.area().x(g => x(g.rs)).y0(g => y(y22(g))).y1(g => y(y26(g))));
   const line = f => d3.line().x(g => x(g.rs)).y(g => y(f(g)));
-  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--orng)').attr('stroke-width', 2.2).attr('d', line(y22));
-  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--bg)').attr('stroke-width', 7).attr('stroke-linecap', 'round').attr('d', line(y26));
-  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--blue)').attr('stroke-width', 4).attr('stroke-linecap', 'round').attr('d', line(y26));
-  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y22(g))).attr('r', 3.6).attr('fill', 'var(--orng)').attr('stroke', 'var(--bg)');
-  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y26(g))).attr('r', 4.8).attr('fill', 'var(--blue)').attr('stroke', 'var(--bg)');
+  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--y22)').attr('stroke-width', 4 * f).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', line(y22));
+  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--y26)').attr('stroke-width', 4 * f).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', line(y26));
+  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y22(g))).attr('r', 7 * f).attr('stroke-width', 3 * f).attr('fill', 'var(--y22)').attr('stroke', 'var(--bg)');
+  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y26(g))).attr('r', 7 * f).attr('stroke-width', 3 * f).attr('fill', 'var(--y26)').attr('stroke', 'var(--bg)');
   // end labels, pushed apart when close
   const sep = (p, q, gap) => { if (Math.abs(p - q) >= gap) return [p, q]; const mid = (p + q) / 2, dd = p <= q ? -gap / 2 : gap / 2; return [mid + dd, mid - dd]; };
-  const [e26, e22] = sep(y(y26(z)), y(y22(z)), 32), xe = w - m.r;
+  const [e26, e22] = sep(y(y26(z)), y(y22(z)), 60 * f), xe = w - m.r;
   const endLab = (yy, ya, l1, l2, c) => {
-    s.append('line').attr('x1', x(z.rs) + 5).attr('x2', xe + 8).attr('y1', ya).attr('y2', yy).attr('stroke', c);
-    const t = s.append('text').attr('x', xe + 11).attr('y', yy - 7).attr('font-weight', 700).attr('fill', 'var(--ink)');
-    t.append('tspan').text(l1); t.append('tspan').attr('x', xe + 11).attr('dy', '1.2em').text(l2);
+    s.append('line').attr('x1', x(z.rs) + 9 * f).attr('x2', xe + 8).attr('y1', ya).attr('y2', yy).attr('stroke', c);
+    s.append('text').style('font', KEY).attr('x', xe + 13).attr('y', yy + 1).attr('fill', 'var(--ink)').text(l2);
+    s.append('text').style('font', NAME).attr('x', xe + 13).attr('y', yy + 23 * f).attr('fill', 'var(--ink)').text(l1);
   };
-  endLab(e26, y(y26(z)), narrow ? '2026' : '2026 Raman v. Bass', fmt(y26(z)), 'var(--blue)');
-  endLab(e22, y(y22(z)), narrow ? '2022' : '2022 Bass v. Caruso', fmt(y22(z)), 'var(--orng)');
+  endLab(e26, y(y26(z)), narrow ? '2026' : '2026: Raman v. Bass', fmt(y26(z)), 'var(--y26)');
+  endLab(e22, y(y22(z)), narrow ? '2022' : '2022: Bass v. Caruso', fmt(y22(z)), 'var(--y22)');
   // start labels
-  const [s26, s22] = sep(y(y26(a)), y(y22(a)), 16), x0 = x(a.rs), left = x0 - m.l > 70;
+  const [s26, s22] = sep(y(y26(a)), y(y22(a)), 26 * f), x0 = x(a.rs), left = x0 - m.l > 80 * f;
   const stLab = (yy, ya, txt, c) => {
-    const tx = left ? x0 - 12 : x0 + 12;
-    s.append('line').attr('x1', left ? x0 - 5 : x0 + 5).attr('x2', tx).attr('y1', ya).attr('y2', yy).attr('stroke', c);
-    s.append('text').attr('x', left ? tx - 2 : tx + 2).attr('y', yy).attr('dy', '.32em').attr('text-anchor', left ? 'end' : 'start').attr('font-weight', 700).attr('fill', 'var(--ink)').text(txt);
+    const tx = left ? x0 - 16 : x0 + 16;
+    s.append('line').attr('x1', left ? x0 - 9 * f : x0 + 9 * f).attr('x2', tx).attr('y1', ya).attr('y2', yy).attr('stroke', c);
+    s.append('text').style('font', NUM).attr('x', left ? tx - 2 : tx + 2).attr('y', yy).attr('dy', '.32em').attr('text-anchor', left ? 'end' : 'start').attr('fill', 'var(--ink)').text(txt);
   };
-  if (left) { stLab(s26, y(y26(a)), fmt(y26(a)), 'var(--blue)'); stLab(s22, y(y22(a)), fmt(y22(a)), 'var(--orng)'); }
+  if (left) { stLab(s26, y(y26(a)), fmt(y26(a)), 'var(--y26)'); stLab(s22, y(y22(a)), fmt(y22(a)), 'var(--y22)'); }
   else {
     const up26 = y(y26(a)) <= y(y22(a));
     [[y(y26(a)), up26, fmt(y26(a))], [y(y22(a)), !up26, fmt(y22(a))]].forEach(([yy, up, txt]) =>
-      s.append('text').attr('x', x0).attr('y', up ? yy - 11 : yy + 19).attr('text-anchor', 'middle').attr('font-weight', 700).attr('fill', 'var(--ink)').attr('paint-order', 'stroke').attr('stroke', 'var(--bg)').attr('stroke-width', 3).text(txt));
+      s.append('text').style('font', NUM).attr('x', x0).attr('y', up ? yy - 14 * f : yy + 30 * f).attr('text-anchor', 'middle').attr('fill', 'var(--ink)').attr('paint-order', 'stroke').attr('stroke', 'var(--bg)').attr('stroke-width', 5).text(txt));
   }
   // hover targets
   const ct = $('ctip');
@@ -400,7 +412,7 @@ function chart(rows, where) {
         ['Votes 2022 → 2026', `${num(g.v22)} → ${num(g.v26)} (${sgn(g.chg)})`],
         ['Raman share 2026', pct(g.raman)]]);
       ct.style.display = 'block';
-      let lx = e.clientX - b.left + 12; if (lx + 255 > b.width) lx = e.clientX - b.left - 262;
+      let lx = e.clientX - b.left + 12; if (lx + 300 > b.width) lx = e.clientX - b.left - ct.offsetWidth - 12;
       ct.style.left = Math.max(2, lx) + 'px'; ct.style.top = Math.max(2, e.clientY - b.top - 40) + 'px';
     }).on('pointerleave', () => { ct.style.display = 'none'; });
 }
