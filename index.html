@@ -45,8 +45,10 @@ h1{font-size:clamp(30px,4vw,46px)}
 .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
 .bar .zb{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;border-radius:6px}
 .bar .rs{border:1px solid var(--line);background:#fff;color:var(--ink);min-height:40px;padding:0 13px;font-size:16px;border-radius:6px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
+/* Shared rows keep the three maps level when a subtitle wraps. */
+.mp{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 4}
+@media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}.mp+.mp{padding-top:18px}}
 .mp h3{font-size:24px}
 .mp .sub{font-size:16px;color:var(--sec);margin:2px 0 6px;line-height:1.35}
 .mapbox{position:relative;overflow:hidden;touch-action:none}
