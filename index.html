@@ -138,8 +138,8 @@ const num = v => Math.round(v).toLocaleString('en-US');
 // Raman green, Bass purple.
 const RAMAN = ['#d2e5d1', '#94c49b', '#3f8f4f', '#24592f'];
 const BASS = ['#e2d8ee', '#c0abdb', '#8a6bb8', '#573c85'];
-// Essay chart colors: brown = owner-majority, blue = renter-majority.
-const RENT = ['#8c7350', '#bfa377', '#e0cfae', '#a9c9ea', '#6fa3d6', '#1f5a96'], RB = [.2, .35, .5, .65, .8];
+// Essay chart colors: orange = owner-majority, blue = renter-majority.
+const RENT = ['#cc7d12', '#e3a74c', '#efcb8b', '#a9c9ea', '#6fa3d6', '#1f5a96'], RB = [.2, .35, .5, .65, .8];
 // Gray = fewer votes than in 2022; red (used by no other map or line) = more.
 const CHG = ['#62676c', '#a6abaf', '#efcbc4', '#dc9a90', '#b4544a', '#6e2a24'];
 const MB = [.1, .2, .3], CB = [-.1, 0, .15, .3, .5];
@@ -198,7 +198,7 @@ function buildShells() {
       `<text x="0" y="31">Bass +30</text><text x="${4 * w + 3}" y="31" text-anchor="middle">0</text><text x="${8 * w + 6}" y="31" text-anchor="end">Raman +30</text></svg>Steps of 10 points.`; },
     () => { const w = 40; return `<svg width="${6 * w + 24}" height="36" viewBox="-4 0 ${6 * w + 24} 36">` +
       RENT.map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
-      [0, ...RB, 1].map((v, i) => `<text x="${i * w}" y="31" text-anchor="${i ? 'middle' : 'start'}">${pct(v)}</text>`).join('') + '</svg>Brown: mostly owners. Blue: mostly renters.'; },
+      [0, ...RB, 1].map((v, i) => `<text x="${i * w}" y="31" text-anchor="${i ? 'middle' : 'start'}">${pct(v)}</text>`).join('') + '</svg>Orange: mostly owners. Blue: mostly renters.'; },
     () => { const w = 40; return `<svg width="${6 * w + 8}" height="36" viewBox="-4 0 ${6 * w + 8} 36">` +
       CHG.map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
       ['−10%', '0', '+15%', '+30%', '+50%'].map((l, i) => `<text x="${(i + 1) * w}" y="31" text-anchor="middle">${l}</text>`).join('') + '</svg>Gray: fewer votes than in 2022. Red: more.'; },
