@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raman, renters and turnout by precinct</title>
-<meta name="description" content="Three synced precinct maps of the 2026 Los Angeles mayoral runoff between Nithya Raman and Karen Bass: who won and by how much, the share of homes that are rented, and the change in votes cast since 2022. Pan, zoom or hover one map and the others follow. Click a council district for a line chart of votes cast by precinct renter share in 2022 and 2026. An election results map and turnout analysis.">
+<meta name="description" content="Three synced precinct maps of the 2026 Los Angeles mayoral runoff between Nithya Raman and Karen Bass: who won and by how much, the share of homes that are rented, and the change in mayoral votes cast since 2022. Pan, zoom or hover one map and the others follow. Click a council district for a line chart of mayoral votes cast by precinct renter share in 2022 and 2026. An election results map and turnout analysis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ h1{font-size:clamp(30px,4vw,46px)}
 </style>
 <header class="wrap">
   <h1>Raman, renters and turnout, precinct by precinct</h1>
-  <p class="dek">LA mayoral runoff, Nov. 3, 2026. Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see its votes cast by renter share below.</p>
+  <p class="dek">LA mayoral runoff, Nov. 3, 2026. Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see its mayoral votes cast by renter share below.</p>
 </header>
 
 <style>
@@ -105,7 +105,7 @@ h1{font-size:clamp(30px,4vw,46px)}
   <div>
     <div class="ctitle" id="ctitle"></div>
     <p class="csub" id="csub"></p>
-    <div class="cbox"><svg id="chart" aria-label="Line chart of votes cast by precinct renter share, 2022 and 2026"></svg><div class="tip" id="ctip"></div></div>
+    <div class="cbox"><svg id="chart" aria-label="Line chart of mayoral votes cast by precinct renter share, 2022 and 2026"></svg><div class="tip" id="ctip"></div></div>
     <p class="cnote" id="cnote"></p>
   </div>
 </section>
@@ -119,9 +119,9 @@ h1{font-size:clamp(30px,4vw,46px)}
 </style>
 <section class="wrap notes">
   <h3>How this was made</h3>
-  <p><b>Who won:</b> margin is Raman's share of the two-candidate vote minus Bass's, from the LA County Registrar's final precinct Statement of Votes Cast, posted Nov. 27, 2026. <b>Homes rented:</b> share of occupied homes that are rented, from 2020 Census block counts summed to each 2026 precinct. District and citywide figures are all rented homes divided by all occupied homes. Renter-majority precincts are those where more than half of occupied homes are rented; owner-majority precincts are the rest, including one precinct at exactly 50%. <b>Change in votes cast:</b> votes for either mayoral candidate in 2026 compared with votes for Bass or Caruso in the 2022 runoff. 2022 precinct lines differ, so 2022 votes were moved onto 2026 precincts through 2020 census blocks (weighted by adult citizens). That step adds noise at the single-precinct level; some precincts show changes above +100% or below −50% that likely reflect the reallocation rather than real shifts. Groups of precincts are more reliable than any one precinct.</p>
-  <p><b>Votes cast chart:</b> votes for either mayoral candidate in each runoff. Precincts are sorted by renter share and split into fifths of the area's 2026 registered voters; each point is placed at the group's average renter share. Citywide, precincts are kept whole, so the fifths are nearly equal (442,000 to 446,000 registered voters each). Districts have only 31–54 precincts, so whole precincts would make uneven groups; there, a precinct on the line between two fifths is divided between them in proportion to its registered voters, giving each fifth exactly the same number. That assumes a divided precinct's voters are alike throughout.</p>
-  <p><b>Turnout:</b> votes for either candidate divided by registered voters in the same election (2022: Statewide Database registration by 2020 census block; 2026: November registration from the county's final precinct report). Turnout per registered voter depends on how up to date the rolls are: in 2026, registered voters equaled about 98% of adult citizens in owner-majority precincts and 87% in renter-majority ones, which points to outdated records, Census undercounts of adult citizens, or both. Measured per adult citizen instead, the turnout gap between owner- and renter-majority precincts is larger in every year: about 9.5 points in 2026 (ballots cast; Census estimates of adult citizens for 2020–24), against 4.0 per registered voter.</p>
+  <p><b>Who won:</b> margin is Raman's share of the two-candidate vote minus Bass's, from the LA County Registrar's final precinct Statement of Votes Cast, posted Nov. 27, 2026. <b>Homes rented:</b> share of occupied homes that are rented, from 2020 Census block counts summed to each 2026 precinct. District and citywide figures are all rented homes divided by all occupied homes. Renter-majority precincts are those where more than half of occupied homes are rented; owner-majority precincts are the rest, including one precinct at exactly 50%. <b>Change in mayoral votes cast:</b> votes for either mayoral candidate in 2026 compared with votes for Bass or Caruso in the 2022 runoff. 2022 precinct lines differ, so 2022 votes were moved onto 2026 precincts through 2020 census blocks (weighted by November 2022 registered voters). That step adds noise at the single-precinct level; some precincts show changes above +100% or below −50% that likely reflect the reallocation rather than real shifts. Groups of precincts are more reliable than any one precinct.</p>
+  <p><b>Mayoral votes cast chart:</b> votes for either mayoral candidate in each runoff. Precincts are sorted by renter share and split into fifths of the area's 2026 registered voters; each point is placed at the group's average renter share. Citywide, precincts are kept whole, so the fifths are nearly equal (442,000 to 446,000 registered voters each). Districts have only 31–54 precincts, so whole precincts would make uneven groups; there, a precinct on the line between two fifths is divided between them in proportion to its registered voters, giving each fifth exactly the same number. That assumes a divided precinct's voters are alike throughout.</p>
+  <p><b>Turnout:</b> all ballots cast, not only votes for mayor, divided by registered voters in the same election, both from the county's precinct reports. Mayoral votes leave out ballots with no valid vote for either candidate: 2.4% of ballots citywide in 2022 and 6.5% in 2026. 2022 turnout for a single precinct is approximate, because 2022 ballots and registration were moved onto 2026 precincts the same way as votes. Turnout per registered voter depends on how up to date the rolls are: in 2026, registered voters equaled about 98% of adult citizens in owner-majority precincts and 87% in renter-majority ones, which points to outdated records, Census undercounts of adult citizens, or both. Measured per adult citizen instead, the turnout gap between owner- and renter-majority precincts is larger in every year: about 9.5 points in 2026 (Census estimates of adult citizens for 2020–24), against 4.0 per registered voter.</p>
   <p><b>Council districts:</b> 2021 boundaries from LA County GIS. Each precinct is assigned to the district containing an interior point of the precinct; district outlines on the maps are drawn from the precincts. 20 precincts with fewer than 50 registered voters or occupied homes are shown in gray and left out of all figures.</p>
   <img class="logo" src="logo.png" width="800" height="115" alt="The Future Is LA">
 </section>
@@ -151,7 +151,7 @@ const chgColor = c => CHG[bin(c, CB)];
 const MAPS = [
   {t: 'Who won', s: 'Margin of victory, 2026 runoff', f: r => resColor(r.margin)},
   {t: 'Homes rented', s: 'Share of occupied homes that are rented (2020)', f: r => rsColor(r.rs)},
-  {t: 'Change in votes cast', s: 'Votes for mayor, 2026 compared with 2022', f: r => chgColor(r.chg)},
+  {t: 'Change in mayoral votes cast', s: 'Votes for mayor, 2026 compared with 2022', f: r => chgColor(r.chg)},
 ];
 
 let P = [], byD = new Map(), CITY, topo, precF, distF, path, W, H, K = 1, T = d3.zoomIdentity, syncing = false;
@@ -159,10 +159,10 @@ let unit = 'p', sel = 0;
 const FIFTHS = 5;
 
 function agg(rows) {
-  const s = {n: rows.length, reg22: 0, reg26: 0, v22: 0, v26: 0, b26: 0, r26: 0, rsw: 0};
-  for (const r of rows) { s.reg22 += r.reg22; s.reg26 += r.reg26; s.v22 += r.v22; s.v26 += r.v26; s.b26 += r.bass26; s.r26 += r.raman26; s.rsw += r.rs * r.reg26; }
+  const s = {n: rows.length, reg22: 0, reg26: 0, v22: 0, v26: 0, bal22: 0, bal26: 0, b26: 0, r26: 0, rsw: 0};
+  for (const r of rows) { s.reg22 += r.reg22; s.reg26 += r.reg26; s.v22 += r.v22; s.v26 += r.v26; s.bal22 += r.bal22; s.bal26 += r.bal26; s.b26 += r.bass26; s.r26 += r.raman26; s.rsw += r.rs * r.reg26; }
   s.rs = s.rsw / s.reg26; s.raman = s.r26 / (s.r26 + s.b26); s.margin = 2 * s.raman - 1; s.chg = s.v26 / s.v22 - 1;
-  s.t22 = s.v22 / s.reg22; s.t26 = s.v26 / s.reg26; return s;
+  s.t22 = s.bal22 / s.reg22; s.t26 = s.bal26 / s.reg26; return s;
 }
 // Citywide: whole precincts, so the numbers match the essay's citywide charts. Fifths are nearly equal in size.
 function wholeGroups(rows, n) {
@@ -181,7 +181,7 @@ function splitGroups(rows, n) {
     const hi = lo + r.reg26;
     for (let k = 0; k < n; k++) {
       const w = (Math.min(hi, (k + 1) * size) - Math.max(lo, k * size)) / r.reg26;
-      if (w > 1e-9) g[k].push({rs: r.rs, reg22: w * r.reg22, reg26: w * r.reg26, v22: w * r.v22, v26: w * r.v26, bass26: w * r.bass26, raman26: w * r.raman26});
+      if (w > 1e-9) g[k].push({rs: r.rs, reg22: w * r.reg22, reg26: w * r.reg26, v22: w * r.v22, v26: w * r.v26, bal22: w * r.bal22, bal26: w * r.bal26, bass26: w * r.bass26, raman26: w * r.raman26});
     }
     lo = hi;
   }
@@ -279,9 +279,9 @@ function hoverP(e, f) {
     ['Raman / Bass', `${pct(r.raman)} / ${pct(1 - r.raman)}`],
     ['Margin', (r.margin >= 0 ? 'Raman +' : 'Bass +') + Math.abs(r.margin * 100).toFixed(0)],
     ['Homes rented', pct(r.rs)],
-    ['Votes cast 2022 → 2026', `${num(r.v22)} → ${num(r.v26)}`],
+    ['Mayoral votes cast 2022 → 2026', `${num(r.v22)} → ${num(r.v26)}`],
     ['Change in votes', sgn(r.chg)],
-    ['Turnout 2022 → 2026', `${pct(r.v22 / r.reg22)} → ${pct(r.v26 / r.reg26)}`],
+    ['Turnout, all ballots, 2022 → 2026', `${pct(r.bal22 / r.reg22)} → ${pct(r.bal26 / r.reg26)}`],
     ['Registered 2026', num(r.reg26)],
   ]));
 }
@@ -290,8 +290,8 @@ function hoverD(e, f) {
   showTip(e, `<h4>Council District ${f.properties.d}</h4>` + rowsT([
     ['Raman / Bass', `${pct(s.raman)} / ${pct(1 - s.raman)}`],
     ['Homes rented', pct(s.rs)],
-    ['Change in votes cast', sgn(s.chg)],
-    ['Turnout 2022 → 2026', `${pct(s.t22)} → ${pct(s.t26)}`],
+    ['Change in mayoral votes cast', sgn(s.chg)],
+    ['Turnout, all ballots, 2022 → 2026', `${pct(s.t22)} → ${pct(s.t26)}`],
     ['Precincts', s.n],
   ]) + '<div style="margin-top:4px;color:var(--mut)">Click for the votes chart</div>');
 }
@@ -331,10 +331,10 @@ function panel() {
   const S = [
     [pct(s.raman, 1), 'Raman\'s share of the two-candidate vote'],
     [pair(g => pct(g.raman)), 'Raman\'s share in renter-majority / owner-majority precincts'],
-    [sgn(s.chg), 'change in votes cast since 2022'],
-    [pair(g => sgn(g.chg)), 'change in votes cast, renter-majority / owner-majority precincts'],
+    [sgn(s.chg), 'change in mayoral votes cast since 2022'],
+    [pair(g => sgn(g.chg)), 'change in mayoral votes cast, renter-majority / owner-majority precincts'],
     [pct(s.rs), 'of occupied homes are rented'],
-    [`${pct(s.t22)} → ${pct(s.t26)}`, 'turnout per registered voter, 2022 → 2026'],
+    [`${pct(s.t22)} → ${pct(s.t26)}`, 'turnout (all ballots, as a share of registered voters), 2022 → 2026'],
   ];
   $('stats').innerHTML = S.map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   chart(rows, where);
