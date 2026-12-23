@@ -48,11 +48,10 @@ h1{font-size:clamp(30px,4vw,46px)}
 .bar .zb{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;border-radius:6px}
 .bar .rs{border:1px solid var(--line);background:#fff;color:var(--ink);min-height:40px;padding:0 13px;font-size:16px;border-radius:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}
-/* Shared rows keep the three maps level when a subtitle wraps. */
-.mp{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 4}
+/* Shared rows keep the three maps level when a title wraps. */
+.mp{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 3}
 @media(max-width:700px){.grid3{grid-template-columns:minmax(0,1fr)}.mp+.mp{padding-top:18px}}
-.mp h3{font-size:24px}
-.mp .sub{font-size:16px;color:var(--sec);margin:2px 0 6px;line-height:1.35}
+.mp h3{font-size:24px;margin-bottom:6px}
 .mapbox{position:relative;overflow:hidden;touch-action:none}
 .mapbox svg{display:block;width:100%}
 .mapbox .p{stroke:var(--bg);stroke-width:.35;vector-effect:non-scaling-stroke}
@@ -151,9 +150,9 @@ const rsColor = v => RENT[v === .5 ? 2 : bin(v, RB)]; // exactly 50% counts as o
 const chgColor = c => CHG[bin(c, CB)];
 
 const MAPS = [
-  {t: 'Who won', s: 'Margin of victory, 2026 runoff', f: r => resColor(r.margin)},
-  {t: 'Homes rented', s: 'Share of occupied homes that are rented (2020)', f: r => rsColor(r.rs)},
-  {t: 'Change in mayoral votes cast', s: 'Votes for mayor, 2026 compared with 2022', f: r => chgColor(r.chg)},
+  {t: 'Who won', f: r => resColor(r.margin)},
+  {t: 'Homes rented', f: r => rsColor(r.rs)},
+  {t: 'Change in mayoral votes cast', f: r => chgColor(r.chg)},
 ];
 
 let P = [], byD = new Map(), CITY, topo, precF, distF, path, W, H, K = 1, T = d3.zoomIdentity, syncing = false;
@@ -208,7 +207,7 @@ function buildShells() {
       CHG.map((c, i) => `<rect x="${i * w}" width="${w}" height="15" fill="${c}"/>`).join('') +
       ['−10%', '0', '+15%', '+30%', '+50%'].map((l, i) => `<text x="${(i + 1) * w}" y="31" text-anchor="middle">${l}</text>`).join('') + '</svg>Gray: fewer votes than in 2022. Red: more.'; },
   ];
-  $('grid').innerHTML = MAPS.map((m, i) => `<figure class="mp" style="margin:0"><h3>${m.t}</h3><p class="sub">${m.s}</p>
+  $('grid').innerHTML = MAPS.map((m, i) => `<figure class="mp" style="margin:0"><h3>${m.t}</h3>
     <div class="mapbox" id="mb${i}"><svg role="img" aria-label="${m.t} by precinct"></svg><div class="loading">Loading map…</div></div><div class="leg">${legs[i]()}</div></figure>`).join('');
   MAPS.forEach((m, i) => { m.box = $('mb' + i); m.svg = d3.select(m.box).select('svg'); });
 }
