@@ -432,7 +432,7 @@ $('dpick').onclick = e => { const b = e.target.closest('button'); if (b) select(
 window.addEventListener('hashchange', () => { const m = /^#cd-(\d+)$/.exec(location.hash); const d = m ? +m[1] : 0; if (d !== sel && d <= 15) setSel(d, true); });
 
 buildShells();
-Promise.all([fetch('topo.json').then(r => r.json()), fetch('data.json').then(r => r.json())]).then(([t, dj]) => {
+Promise.all([fetch('topo.json').then(r => r.json()), fetch('data-reconciled.json').then(r => r.json())]).then(([t, dj]) => {
   topo = t;
   const map = new Map(), nrs = dj.cols.indexOf('rs');
   for (const a of dj.rows) {
