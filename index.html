@@ -24,6 +24,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .tip h4{margin:0 0 4px;font:600 18px/1.2 var(--head)}
 .tip table{border-collapse:collapse;width:100%}
 .tip td{padding:1px 0;vertical-align:top}.tip td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+#tip{max-width:min(400px,calc(100vw - 16px))}
+@media(min-width:420px){#tip td{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -187,6 +189,9 @@ function splitGroups(rows, n) {
   }
   return g.map((x, i) => ({i: i + 1, ...agg(x)}));
 }
+// Tooltip lines comparing the two elections: count in 2022, count in 2026, percent change.
+const YRS = ['<span style="color:var(--mut)">2022 → 2026</span>', ''];
+const delta = (a, b) => `${num(a)} → ${num(b)} (${sgn(b / a - 1)})`;
 function rowsT(rows) { return `<table>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`; }
 
 // ---------- the three maps ----------
@@ -279,11 +284,8 @@ function hoverP(e, f) {
     ['Raman / Bass', `${pct(r.raman)} / ${pct(1 - r.raman)}`],
     ['Margin', (r.margin >= 0 ? 'Raman +' : 'Bass +') + Math.abs(r.margin * 100).toFixed(0)],
     ['Homes rented', pct(r.rs)],
-    ['Mayoral votes cast 2022 → 2026', `${num(r.v22)} → ${num(r.v26)}`],
-    ['Change in mayoral votes', sgn(r.chg)],
-    ['All ballots cast 2022 → 2026', `${num(r.bal22)} → ${num(r.bal26)}`],
-    ['Change in ballots', sgn(r.bal26 / r.bal22 - 1)],
-    ['Registered 2026', num(r.reg26)],
+    YRS, ['Mayoral votes cast', delta(r.v22, r.v26)],
+    ['All ballots cast', delta(r.bal22, r.bal26)],
   ]));
 }
 function hoverD(e, f) {
@@ -291,8 +293,8 @@ function hoverD(e, f) {
   showTip(e, `<h4>Council District ${f.properties.d}</h4>` + rowsT([
     ['Raman / Bass', `${pct(s.raman)} / ${pct(1 - s.raman)}`],
     ['Homes rented', pct(s.rs)],
-    ['Change in mayoral votes cast', sgn(s.chg)],
-    ['Change in all ballots cast', sgn(s.bal26 / s.bal22 - 1)],
+    YRS, ['Mayoral votes cast', delta(s.v22, s.v26)],
+    ['All ballots cast', delta(s.bal22, s.bal26)],
     ['Precincts', s.n],
   ]) + '<div style="margin-top:4px;color:var(--mut)">Click for the votes chart</div>');
 }
