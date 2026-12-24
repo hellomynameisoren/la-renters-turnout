@@ -398,7 +398,7 @@ function shareChart({w, f, narrow, px, rows, AX, NAME, KEY}) {
   const a = val(rows[0]), z = val(rows[rows.length - 1]), up = +p1(z).slice(0, -1) - +p1(a).slice(0, -1);
   $('ctitle').textContent = !sel ? 'Two-thirds of LA votes now come from renter-majority precincts'
     : `Renter-majority precincts cast ${p1(z)} of CD ${sel} votes, ${up > 0 ? 'up' : 'down'} from ${p1(a)} in 2002`;
-  $('csub').textContent = `Share of ${sel ? `District ${sel}` : 'LA'} ballots cast, November elections, 2002 to 2026. Filled dots: presidential years. Open dots: midterms.`;
+  $('csub').textContent = `Share of ${sel ? `District ${sel}` : 'LA'} ballots cast, November elections, 2002 to 2026`;
   $('cnote').textContent = 'Renter-majority: more than half of occupied homes are rented.';
   const m = {l: 58 * f, r: 92 * f, t: 14, b: 40 * f}, h = Math.round(Math.min(Math.max(w * .5, 300), 440));
   const s = svgBase(w, h), x = d3.scaleLinear([2002, 2026], [m.l + 18 * f, w - m.r]);
@@ -417,8 +417,7 @@ function shareChart({w, f, narrow, px, rows, AX, NAME, KEY}) {
   // 2002 value: beside its dot, moved away from the trend line when the two are close.
   let ya = y(val(rows[0])); const ta = y(fit(2003.5));
   if (Math.abs(ya - ta) < 26 * f) ya = ta + (ya >= y(fit(2002)) ? 30 : -30) * f;
-  txt(s, x(2002) + 15 * f, ya, p1(a), KEY).attr('dy', '.34em');
-  txt(s, x(2026) + 15 * f, y(z), p1(z), KEY).attr('dy', '.34em');
+  const kt = [txt(s, x(2002) + 15 * f, ya, p1(a), KEY).attr('dy', '.34em'), txt(s, x(2026) + 15 * f, y(z), p1(z), KEY).attr('dy', '.34em')];
   // "Trend" goes in the clearest spot next to the line.
   let best = null;
   for (let t = 2009; t <= 2023; t += .5) for (const side of [1, -1]) {
@@ -427,8 +426,54 @@ function shareChart({w, f, narrow, px, rows, AX, NAME, KEY}) {
     const q = d3.min(rows, r => Math.hypot(Math.max(0, Math.abs(x(r.year) - cx) - 26 * f), y(val(r)) - cy));
     if (!best || Math.min(q, 40) > best.q + .5) best = {q: Math.min(q, 40), cx, cy};
   }
-  if (best) txt(s, best.cx, best.cy, 'Trend', NAME, 'var(--ink)', 'middle').attr('dy', '.34em');
+  if (best) kt.push(txt(s, best.cx, best.cy, 'Trend', NAME, 'var(--ink)', 'middle').attr('dy', '.34em'));
+  dotLabels(s, {f, NAME, w, top: 2, bottom: h - m.b, left: m.l, grid: tk.map(y), dots: rows.map(r => ({x: x(r.year), y: y(val(r)), pres: r.pres})),
+    trend: [x(2002), y(fit(2002)), x(2026), y(fit(2026))], taken: kt.map(t => { const b = t.node().getBBox(); return [b.x, b.y + b.height * .16, b.x + b.width, b.y + b.height * .84]; })});
   hits(s, rows, x, x(2004) - x(2002), h, r => `<h4>${r.year} ${r.pres ? 'presidential' : 'midterm'}</h4>` + rowsT([['Renter-majority share', p1(r.share)], ['Renter-majority ballots', num(r.rb)], ['Owner-majority ballots', num(r.ob)]]));
+}
+
+// Names the two kinds of dots: "Presidential years" (filled) and "Midterms" (open), each with thin lines to two dots.
+// Tries every spot near each pair of neighboring dots and keeps the clearest one, since the dots differ by district.
+function dotLabels(s, {f, NAME, w, top, bottom, left, grid, dots, trend, taken}) {
+  const cross = (a, b) => { // do two line segments [x1, y1, x2, y2] cross?
+    const o = (p, q, r, t, u, v) => Math.sign((r - p) * (v - q) - (t - q) * (u - p));
+    return o(a[0], a[1], a[2], a[3], b[0], b[1]) !== o(a[0], a[1], a[2], a[3], b[2], b[3]) && o(b[0], b[1], b[2], b[3], a[0], a[1]) !== o(b[0], b[1], b[2], b[3], a[2], a[3]);
+  };
+  const cut = (l, [x0, y0, x1, y1]) => (l[0] > x0 && l[0] < x1 && l[1] > y0 && l[1] < y1) || cross(l, [x0, y0, x1, y1]) || cross(l, [x0, y1, x1, y0]);
+  const far = (l, p) => { const dx = l[2] - l[0], dy = l[3] - l[1], t = Math.max(0, Math.min(1, ((p.x - l[0]) * dx + (p.y - l[1]) * dy) / (dx * dx + dy * dy))); return Math.hypot(l[0] + t * dx - p.x, l[1] + t * dy - p.y); };
+  const grow = ([a, b, c, d], n) => [a - n, b - n, c + n, d + n], R = 8.5 * f, lines = [];
+  for (const [name, pres] of [['Presidential years', true], ['Midterms', false]]) {
+    const t = txt(s, 0, 0, name, NAME, 'var(--ink)', 'middle').attr('dy', '.34em'), tw = t.node().getComputedTextLength(), hh = 10 * f;
+    const own = dots.filter(d => d.pres === pres), hid = d => taken.some(b => d.x > b[0] - R && d.x < b[2] + R && d.y > b[1] - R && d.y < b[3] + R); let best = null;
+    // Shortest line allowed, and the space around the words: roomy first, tighter only if nothing fits.
+    for (const [min, gap] of [[28, 20], [22, 15], [16, 10], [8, 6]]) { if (best) break; for (let i = 0; i + 1 < own.length; i++) {
+      if (hid(own[i]) || hid(own[i + 1])) continue; // a dot partly covered by a number
+      const pair = [own[i], own[i + 1]], mid = (pair[0].x + pair[1].x) / 2;
+      for (let cx = mid - 90 * f; cx <= mid + 90 * f; cx += 6 * f) for (let cy = top + hh; cy <= bottom - hh - 4 * f; cy += 4 * f) {
+        const box = [cx - tw / 2, cy - hh, cx + tw / 2, cy + hh];
+        if (box[0] < left || box[2] > w - 2) continue;
+        if (dots.some(d => Math.hypot(Math.max(0, Math.abs(d.x - cx) - tw / 2), Math.max(0, Math.abs(d.y - cy) - hh)) < R + gap * f)) continue;
+        if (taken.some(b => box[0] < b[2] + 10 * f && box[2] > b[0] - 10 * f && box[1] < b[3] + 6 * f && box[3] > b[1] - 6 * f) || cut(trend, grow(box, 7 * f))) continue;
+        let cost = Math.abs(cx - mid) * .25, ok = true; const ls = [];
+        for (const [j, d] of pair.entries()) {
+          const dir = d.y > cy ? 1 : -1;
+          if (Math.abs(d.y - cy) < hh + R + 8 * f) { ok = false; break; }
+          const sx = Math.max(cx - tw * .36, Math.min(cx + tw * .36, d.x + (cx - d.x) * .45)), sy = cy + dir * (hh + 5 * f);
+          const len = Math.hypot(d.x - sx, d.y - sy), e = R + 5 * f, l = [sx, sy, d.x - (d.x - sx) * e / len, d.y - (d.y - sy) * e / len];
+          if (len < e + min * f || cross(l, trend) || dots.some(q => q !== d && far(l, q) < R + 5 * f) || taken.some(b => cut(l, grow(b, 4 * f))) || lines.some(q => cross(l, q))) { ok = false; break; }
+          cost += len + Math.max(0, len - 90 * f) * 2; ls.push(l);
+        }
+        if (!ok) continue;
+        if (ls.length === 2 && (pair[0].y > cy) !== (pair[1].y > cy)) cost += 25 * f;
+        if (grid.some(g => Math.abs(g - cy) < hh + 3 * f)) cost += 60 * f;
+        if (lines.some(l => cut(l, grow(box, 4 * f)))) continue;
+        if (!best || cost < best.cost) best = {cost, cx, cy, ls, box, min};
+      }
+    } }
+    if (!best) { t.remove(); s.attr('data-missing', name); continue; }
+    t.attr('x', best.cx).attr('y', best.cy).attr('data-min', best.min); taken.push(best.box); lines.push(...best.ls);
+    best.ls.forEach(l => s.append('line').attr('x1', l[0]).attr('y1', l[1]).attr('x2', l[2]).attr('y2', l[3]).attr('stroke', 'var(--sec)').attr('stroke-width', 1.5));
+  }
 }
 
 function gapChart({w, f, narrow, px, rows: all, AX, NAME, NUM, KEY}) {
