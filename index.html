@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raman, renters and turnout by precinct</title>
-<meta name="description" content="Three synced precinct maps of the 2026 Los Angeles mayoral runoff between Nithya Raman and Karen Bass: who won and by how much, the share of homes that are rented, and the change in mayoral votes cast since 2022. Pan, zoom or hover one map and the others follow. Click a council district for a line chart of mayoral votes cast by precinct renter share in 2022 and 2026. An election results map and turnout analysis.">
+<title>Raman, renters and turnout</title>
+<meta name="description" content="Precinct maps of the 2026 Los Angeles mayoral runoff between Nithya Raman and Karen Bass, with 2002 to 2026 trend charts. Three synced maps show who won, the share of homes rented and the change in mayoral votes. Click a council district to see how its renter-majority precincts' share of ballots, or the turnout gap between owner and renter areas, changed over 13 November elections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -38,8 +38,8 @@ h1{font-size:clamp(30px,4vw,46px)}
 .dek{color:var(--sec);margin:8px 0 0;max-width:78ch;font-size:18px;line-height:1.4}
 </style>
 <header class="wrap">
-  <h1>Raman, renters and turnout, precinct by precinct</h1>
-  <p class="dek">LA mayoral runoff, Nov. 3, 2026. Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see its mayoral votes cast by renter share below.</p>
+  <h1>Raman, renters and turnout</h1>
+  <p class="dek">LA mayoral runoff, Nov. 3, 2026. Three views of the same precincts. Pan, zoom or hover on any map and the other two follow. Click or tap a council district to see how voting in its renter and owner areas has changed since 2002.</p>
 </header>
 
 <style>
@@ -90,7 +90,13 @@ h1{font-size:clamp(30px,4vw,46px)}
 .stats div{border-top:1px solid var(--rule);padding-top:6px}
 .stats b{display:block;font:600 29px/1.1 var(--head)}
 .stats span{font-size:15px;color:var(--sec);line-height:1.3;display:block}
-.ctitle{font:600 clamp(26px,2.6vw,33px)/1.12 var(--head);margin:0 0 6px;text-wrap:balance}
+.cmp{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0 14px;text-align:left}
+.cmp th,.cmp td{padding:0 6px 0 0;vertical-align:bottom}
+.cmp thead th{font-weight:500;font-size:15px;line-height:1.25;color:var(--sec);padding-bottom:8px}
+.cmp i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.cmp .g th{border-top:1px solid var(--rule);padding-top:8px;font-weight:600;font-size:16px;line-height:1.3}
+.cmp td{font:600 29px/1.1 var(--head);padding-top:2px;padding-bottom:10px;font-variant-numeric:tabular-nums}
+.ctitle{font:600 clamp(26px,2.6vw,33px)/1.12 var(--head);margin:0 0 6px}
 .csub{font-size:clamp(17px,1.6vw,20px);color:var(--sec);margin:0 0 10px;line-height:1.4}
 .cbox{position:relative;padding:6px 0 2px}
 #chart{display:block;width:100%}
@@ -101,12 +107,14 @@ h1{font-size:clamp(30px,4vw,46px)}
   <div>
     <div class="dpick" id="dpick" role="group" aria-label="Choose a council district"></div>
     <h2 id="dname">Citywide</h2>
+    <table class="cmp" id="cmp"></table>
     <div class="stats" id="stats"></div>
   </div>
   <div>
+    <div class="seg" id="views" role="group" aria-label="Trend chart" style="margin-bottom:14px"><button data-v="share" aria-pressed="true">Share of votes</button><button data-v="gap" aria-pressed="false">Turnout gap</button></div>
     <div class="ctitle" id="ctitle"></div>
     <p class="csub" id="csub"></p>
-    <div class="cbox"><svg id="chart" aria-label="Line chart of mayoral votes cast by precinct renter share, 2022 and 2026"></svg><div class="tip" id="ctip"></div></div>
+    <div class="cbox"><svg id="chart" role="img" aria-label="Trend chart, November elections 2002 to 2026"></svg><div class="tip" id="ctip"></div></div>
     <p class="cnote" id="cnote"></p>
   </div>
 </section>
@@ -120,8 +128,8 @@ h1{font-size:clamp(30px,4vw,46px)}
 </style>
 <section class="wrap notes">
   <h3>How this was made</h3>
-  <p><b>Who won in 2026:</b> margin is Raman's share of the two-candidate vote minus Bass's, from the LA County Registrar's final precinct Statement of Votes Cast, posted Nov. 27, 2026. <b>Share of homes rented:</b> share of occupied homes that are rented, from 2020 Census block counts summed to each 2026 precinct. District and citywide figures are all rented homes divided by all occupied homes. Renter-majority precincts are those where more than half of occupied homes are rented; owner-majority precincts are the rest, including one precinct at exactly 50%. <b>Change in mayoral votes since 2022:</b> votes for either mayoral candidate in 2026 compared with votes for Bass or Caruso in the 2022 runoff. 2022 precinct lines differ, so 2022 votes were moved onto 2026 precincts through 2020 census blocks (weighted by November 2022 registered voters). That step adds noise at the single-precinct level; some precincts show changes above +100% or below −50% that likely reflect the reallocation rather than real shifts. Groups of precincts are more reliable than any one precinct.</p>
-  <p><b>Mayoral votes cast chart:</b> votes for either mayoral candidate in each runoff. Precincts are sorted by renter share and split into fifths of the area's 2026 registered voters; each point is placed at the group's average renter share. Citywide, precincts are kept whole, so the fifths are nearly equal (442,000 to 446,000 registered voters each). Districts have only 31–54 precincts, so whole precincts would make uneven groups; there, a precinct on the line between two fifths is divided between them in proportion to its registered voters, giving each fifth exactly the same number. That assumes a divided precinct's voters are alike throughout.</p>
+  <p><b>Who won in 2026:</b> margin is Raman's share of the two-candidate vote minus Bass's, from the LA County Registrar's final precinct Statement of Votes Cast, posted Nov. 27, 2026. <b>Share of homes rented:</b> share of occupied homes that are rented, from 2020 Census block counts summed to each 2026 precinct. District and citywide figures are all rented homes divided by all occupied homes. Renter-majority precincts are those where more than half of occupied homes are rented; owner-majority precincts are the rest, including one precinct at exactly 50%. <b>Mayoral votes vs. 2022:</b> votes for either mayoral candidate in 2026 compared with votes for Bass or Caruso in the 2022 runoff. 2022 precinct lines differ, so 2022 votes were moved onto 2026 precincts through 2020 census blocks (weighted by November 2022 registered voters). That step adds noise at the single-precinct level; some precincts show changes above +100% or below −50% that likely reflect the reallocation rather than real shifts. Groups of precincts are more reliable than any one precinct.</p>
+  <p><b>Trend charts:</b> all ballots cast in November general elections, 2002 to 2026, not only votes for mayor. 2002–2024 are from the Statewide Database, moved onto 2026 precincts through census blocks; 2026 is from the county's final results. Precincts are classed as renter- or owner-majority once, using the 2020 Census, and council districts use the 2021 boundaries in every year. Mail ballots for 2002–2006 were placed using estimates. The trend is a straight line fitted to all 13 elections. The share chart's vertical axis covers the same number of points in every district, so slopes can be compared, but it does not start at zero.</p>
   <p><b>Turnout:</b> all ballots cast, not only votes for mayor, divided by registered voters in the same election, both from the county's precinct reports. Mayoral votes leave out ballots with no valid vote for either candidate: 2.4% of ballots citywide in 2022 and 6.5% in 2026. 2022 ballot counts for a single precinct are approximate, because they were moved onto 2026 precincts the same way as votes. Turnout per registered voter depends on how up to date the rolls are: in 2026, registered voters equaled about 98% of adult citizens in owner-majority precincts and 87% in renter-majority ones, which points to outdated records, Census undercounts of adult citizens, or both. Measured per adult citizen instead, the turnout gap between owner- and renter-majority precincts is larger in every year: about 9.5 points in 2026 (Census estimates of adult citizens for 2020–24), against 4.0 per registered voter.</p>
   <p><b>Council districts:</b> 2021 boundaries from LA County GIS. Each precinct is assigned to the district containing an interior point of the precinct; district outlines on the maps are drawn from the precincts. 20 precincts with fewer than 50 registered voters or occupied homes are shown in gray and left out of all figures.</p>
   <img class="logo" src="logo.png" width="800" height="115" alt="The Future Is LA">
@@ -152,41 +160,17 @@ const chgColor = c => CHG[bin(c, CB)];
 const MAPS = [
   {t: 'Who won in 2026', f: r => resColor(r.margin)},
   {t: 'Share of homes rented', f: r => rsColor(r.rs)},
-  {t: 'Change in mayoral votes since 2022', f: r => chgColor(r.chg)},
+  {t: 'Mayoral votes vs. 2022', f: r => chgColor(r.chg)},
 ];
 
 let P = [], byD = new Map(), CITY, topo, precF, distF, path, W, H, K = 1, T = d3.zoomIdentity, syncing = false;
 let unit = 'p', sel = 0;
-const FIFTHS = 5;
 
 function agg(rows) {
   const s = {n: rows.length, reg22: 0, reg26: 0, v22: 0, v26: 0, bal22: 0, bal26: 0, b26: 0, r26: 0, rsw: 0};
   for (const r of rows) { s.reg22 += r.reg22; s.reg26 += r.reg26; s.v22 += r.v22; s.v26 += r.v26; s.bal22 += r.bal22; s.bal26 += r.bal26; s.b26 += r.bass26; s.r26 += r.raman26; s.rsw += r.rs * r.reg26; }
   s.rs = s.rsw / s.reg26; s.raman = s.r26 / (s.r26 + s.b26); s.margin = 2 * s.raman - 1; s.chg = s.v26 / s.v22 - 1;
   s.t22 = s.bal22 / s.reg22; s.t26 = s.bal26 / s.reg26; return s;
-}
-// Citywide: whole precincts, so the numbers match the essay's citywide charts. Fifths are nearly equal in size.
-function wholeGroups(rows, n) {
-  const a = rows.slice().sort((x, y) => x.rs - y.rs), tot = d3.sum(a, r => r.reg26);
-  let cum = 0; const g = Array.from({length: n}, () => []);
-  for (const r of a) { cum += r.reg26; g[Math.min(Math.floor(cum / tot * n), n - 1)].push(r); }
-  return g.map((x, i) => ({i: i + 1, ...agg(x)}));
-}
-// Districts: equal-size groups. A precinct that straddles a boundary is divided between
-// the two groups in proportion to its 2026 registered voters.
-function splitGroups(rows, n) {
-  const a = rows.slice().sort((x, y) => x.rs - y.rs), size = d3.sum(a, r => r.reg26) / n;
-  const g = Array.from({length: n}, () => []);
-  let lo = 0;
-  for (const r of a) {
-    const hi = lo + r.reg26;
-    for (let k = 0; k < n; k++) {
-      const w = (Math.min(hi, (k + 1) * size) - Math.max(lo, k * size)) / r.reg26;
-      if (w > 1e-9) g[k].push({rs: r.rs, reg22: w * r.reg22, reg26: w * r.reg26, v22: w * r.v22, v26: w * r.v26, bal22: w * r.bal22, bal26: w * r.bal26, bass26: w * r.bass26, raman26: w * r.raman26});
-    }
-    lo = hi;
-  }
-  return g.map((x, i) => ({i: i + 1, ...agg(x)}));
 }
 // Tooltip lines comparing the two elections: count in 2022, count in 2026, percent change.
 const YRS = ['<span style="color:var(--mut)">2022 → 2026</span>', ''];
@@ -295,7 +279,7 @@ function hoverD(e, f) {
     YRS, ['Mayoral votes cast', delta(s.v22, s.v26)],
     ['All ballots cast', delta(s.bal22, s.bal26)],
     ['Precincts', s.n],
-  ]) + '<div style="margin-top:4px;color:var(--mut)">Click for the votes chart</div>');
+  ]) + '<div style="margin-top:4px;color:var(--mut)">Click for the trend chart</div>');
 }
 
 function select(d, zoomTo) {
@@ -329,98 +313,165 @@ function panel() {
   $('dname').textContent = where;
   // Renter-majority / owner-majority within the selected area; a dash where a district has no precincts of that kind.
   const rent = rows.filter(r => r.rs > .5), own = rows.filter(r => r.rs <= .5);
-  const pair = f => [rent, own].map(g => g.length ? f(agg(g)) : '–').join(' / ');
+  const trio = (f, all) => [all, ...[rent, own].map(g => g.length ? f(agg(g)) : '–')].map(v => `<td>${v}</td>`).join('');
+  const share = g => pct(g.raman, 1), chg = g => sgn(g.bal26 / g.bal22 - 1);
+  const group = (label, f) => `<tbody><tr class="g"><th colspan="3" scope="rowgroup">${label}</th></tr><tr>${trio(f, f(s))}</tr></tbody>`;
+  $('cmp').innerHTML = `<thead><tr><th scope="col">Overall</th><th scope="col"><i style="background:#1f5a96"></i>Renter-majority precincts</th><th scope="col"><i style="background:#cc7d12"></i>Owner-majority precincts</th></tr></thead>`
+    + group('Raman’s share of the vote', share) + group('Ballots cast vs. 2022', chg);
   const S = [
-    [pct(s.raman, 1), 'Raman\'s share of the two-candidate vote'],
-    [pair(g => pct(g.raman)), 'Raman\'s share in renter-majority / owner-majority precincts'],
-    [sgn(s.chg), 'change in mayoral votes cast since 2022'],
-    [pair(g => sgn(g.chg)), 'change in mayoral votes cast, renter-majority / owner-majority precincts'],
-    [pct(s.rs), 'of occupied homes are rented'],
-    [`${pct(s.t22)} → ${pct(s.t26)}`, 'turnout (all ballots, as a share of registered voters), 2022 → 2026'],
+    [pct(s.rs), 'of homes rented'],
+    [`${pct(s.t22)} → ${pct(s.t26)}`, 'turnout, 2022 → 2026'],
   ];
   $('stats').innerHTML = S.map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
-  chart(rows, where);
+  trend();
 }
 
-function chart(rows, where) {
-  const G = (sel ? splitGroups : wholeGroups)(rows, FIFTHS), y22 = g => g.v22, y26 = g => g.v26;
-  const a = G[0], z = G[G.length - 1];
-  const verb = v => { const n = Math.round(v * 100); return n > 0 ? `rose ${n}%` : n < 0 ? `fell ${-n}%` : 'held steady'; };
-  const va = verb(a.chg), vz = verb(z.chg), drop22 = a.v22 - z.v22, drop26 = a.v26 - z.v26;
-  $('ctitle').textContent = !sel && drop26 < drop22 / 2
-    ? 'The dropoff in votes from owner-heavy to renter-heavy precincts shrank by more than half'
-    : `Votes ${va} in ${sel ? `District ${sel}` : 'LA'}’s most owner-heavy fifth ${va.slice(0, 4) === vz.slice(0, 4) ? 'and ' + vz.replace(/^(rose|fell) /, '') : 'but ' + vz} in its most renter-heavy`;
-  $('csub').textContent = `Votes for mayor in each fifth of ${sel ? `District ${sel}` : 'LA'}’s registered voters, 2022 and 2026 runoffs`;
-  $('cnote').textContent = (sel ? '' : `From 2022 to 2026, votes changed ${sgn(a.chg)} in the most owner-heavy fifth and ${sgn(z.chg)} in the most renter-heavy. `) + `Each point is one fifth of ${sel ? 'the district\'s' : 'the city\'s'} 2026 registered voters (${sel ? num(a.reg26) : 'about ' + num(Math.round(d3.mean(G, g => g.reg26) / 1000) * 1000)} each), ordered by their precinct's renter share, placed at the group's average renter share. ` +
-    (sel ? 'Precincts on the line between two fifths are divided between them. ' : 'Precincts are kept whole. ') + 'Votes = votes for either mayoral candidate; includes growth from new registrations.' +
-    (sel ? ` This district has ${rows.length} precincts.` : '');
-
-  const el = $('chart'), w = el.parentNode.clientWidth, narrow = w < 560;
-  const f = Math.max(.72, Math.min(1, w / 800)), px = n => (n * f).toFixed(1) + 'px';
-  const AX = `500 ${px(20)} Barlow,sans-serif`, NAME = `500 ${px(21)} Barlow,sans-serif`, HEAD = '"Barlow Semi Condensed",Barlow,sans-serif';
-  const NUM = `600 ${px(24)} ${HEAD}`, KEY = `600 ${px(29)} ${HEAD}`;
-  const m = {l: 58 * f, r: narrow ? 74 : 208 * f, t: 16, b: 66 * f}, h = Math.round(Math.min(Math.max(w * .56, 320), 480));
-  const s = d3.select(el).attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`);
-  s.selectAll('*').remove();
-  const x = d3.scaleLinear([0, 1], [m.l, w - m.r]);
-  const lo = d3.min(G, g => Math.min(y22(g), y26(g))), hi = d3.max(G, g => Math.max(y22(g), y26(g)));
-  const pad = (hi - lo) * .18 || .05;
-  const y = d3.scaleLinear([Math.max(0, lo - pad), hi + pad], [h - m.b, m.t]).nice(5);
-  const fmt = v => v >= 1e5 ? Math.round(v / 1e3) + 'k' : v >= 1e3 ? (v / 1e3).toFixed(1).replace(/\.0$/, '') + 'k' : String(Math.round(v));
-  const ax = s.append('g');
-  ax.selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--rule)').attr('stroke-width', 1.5);
-  ax.selectAll('text.y').data(y.ticks(5)).join('text').style('font', AX).attr('x', m.l - 10).attr('y', y).attr('dy', '.32em').attr('text-anchor', 'end').attr('fill', 'var(--mut)').text(fmt);
-  if (y.domain()[0] === 0) ax.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', h - m.b).attr('y2', h - m.b).attr('stroke', 'var(--line)').attr('stroke-width', 1.5);
-  ax.selectAll('text.x').data([0, .2, .4, .6, .8, 1]).join('text').attr('x', x).style('font', AX).attr('y', h - m.b + 25 * f).attr('text-anchor', 'middle').attr('fill', 'var(--mut)').text(v => pct(v));
-  ax.append('text').attr('x', (m.l + w - m.r) / 2).style('font', NAME).attr('y', h - 8).attr('text-anchor', 'middle').attr('fill', 'var(--ink)').text('Share of homes that are rented');
-  s.append('path').datum(G).attr('fill', 'var(--y26)').attr('opacity', .16)
-    .attr('d', d3.area().x(g => x(g.rs)).y0(g => y(y22(g))).y1(g => y(y26(g))));
-  const line = f => d3.line().x(g => x(g.rs)).y(g => y(f(g)));
-  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--y22)').attr('stroke-width', 4 * f).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', line(y22));
-  s.append('path').datum(G).attr('fill', 'none').attr('stroke', 'var(--y26)').attr('stroke-width', 4 * f).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round').attr('d', line(y26));
-  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y22(g))).attr('r', 7 * f).attr('stroke-width', 3 * f).attr('fill', 'var(--y22)').attr('stroke', 'var(--bg)');
-  s.append('g').selectAll('circle').data(G).join('circle').attr('cx', g => x(g.rs)).attr('cy', g => y(y26(g))).attr('r', 7 * f).attr('stroke-width', 3 * f).attr('fill', 'var(--y26)').attr('stroke', 'var(--bg)');
-  // end labels, pushed apart when close
-  const sep = (p, q, gap) => { if (Math.abs(p - q) >= gap) return [p, q]; const mid = (p + q) / 2, dd = p <= q ? -gap / 2 : gap / 2; return [mid + dd, mid - dd]; };
-  const [e26, e22] = sep(y(y26(z)), y(y22(z)), 60 * f), xe = w - m.r;
-  const endLab = (yy, ya, l1, l2, c) => {
-    s.append('line').attr('x1', x(z.rs) + 9 * f).attr('x2', xe + 8).attr('y1', ya).attr('y2', yy).attr('stroke', c);
-    s.append('text').style('font', KEY).attr('x', xe + 13).attr('y', yy + 1).attr('fill', 'var(--ink)').text(l2);
-    s.append('text').style('font', NAME).attr('x', xe + 13).attr('y', yy + 23 * f).attr('fill', 'var(--ink)').text(l1);
-  };
-  endLab(e26, y(y26(z)), narrow ? '2026' : '2026: Raman v. Bass', fmt(y26(z)), 'var(--y26)');
-  endLab(e22, y(y22(z)), narrow ? '2022' : '2022: Bass v. Caruso', fmt(y22(z)), 'var(--y22)');
-  // start labels
-  const [s26, s22] = sep(y(y26(a)), y(y22(a)), 26 * f), x0 = x(a.rs), left = x0 - m.l > 80 * f;
-  const stLab = (yy, ya, txt, c) => {
-    const tx = left ? x0 - 16 : x0 + 16;
-    s.append('line').attr('x1', left ? x0 - 9 * f : x0 + 9 * f).attr('x2', tx).attr('y1', ya).attr('y2', yy).attr('stroke', c);
-    s.append('text').style('font', NUM).attr('x', left ? tx - 2 : tx + 2).attr('y', yy).attr('dy', '.32em').attr('text-anchor', left ? 'end' : 'start').attr('fill', 'var(--ink)').text(txt);
-  };
-  if (left) { stLab(s26, y(y26(a)), fmt(y26(a)), 'var(--y26)'); stLab(s22, y(y22(a)), fmt(y22(a)), 'var(--y22)'); }
-  else {
-    const up26 = y(y26(a)) <= y(y22(a));
-    [[y(y26(a)), up26, fmt(y26(a))], [y(y22(a)), !up26, fmt(y22(a))]].forEach(([yy, up, txt]) =>
-      s.append('text').style('font', NUM).attr('x', x0).attr('y', up ? yy - 14 * f : yy + 30 * f).attr('text-anchor', 'middle').attr('fill', 'var(--ink)').attr('paint-order', 'stroke').attr('stroke', 'var(--bg)').attr('stroke-width', 5).text(txt));
+// ---------- 2002-2026 trend charts ----------
+let view = 'share', SPAN = 0;
+const TR = new Map(); // district (0 = citywide) -> one entry per November election
+function loadTrends(tj) {
+  for (const [year, d, or, ob, rr, rb] of tj.rows) {
+    if (!TR.has(d)) TR.set(d, []);
+    TR.get(d).push({year, pres: year % 4 === 0, ob, rb, share: rb / (ob + rb), own: or ? ob / or : null, rent: rb / rr, gap: or ? (ob / or - rb / rr) * 100 : null});
   }
-  // hover targets
-  const ct = $('ctip');
-  s.append('g').selectAll('rect').data(G).join('rect')
-    .attr('x', (g, i) => i ? (x(G[i - 1].rs) + x(g.rs)) / 2 : m.l)
-    .attr('width', (g, i) => ((i < G.length - 1 ? (x(G[i + 1].rs) + x(g.rs)) / 2 : w - m.r) - (i ? (x(G[i - 1].rs) + x(g.rs)) / 2 : m.l)))
-    .attr('y', m.t).attr('height', h - m.t - m.b).attr('fill', 'transparent')
-    .on('pointermove', (e, g) => {
-      const b = el.parentNode.getBoundingClientRect();
-      ct.innerHTML = `<h4>Fifth ${g.i} of ${FIFTHS}</h4>` + rowsT([
-        [sel ? 'Precincts, whole or part' : 'Precincts', g.n], ['Avg. homes rented', pct(g.rs)],
-        ['Votes 2022 → 2026', `${num(g.v22)} → ${num(g.v26)} (${sgn(g.chg)})`],
-        ['Raman share 2026', pct(g.raman)]]);
-      ct.style.display = 'block';
-      let lx = e.clientX - b.left + 12; if (lx + 300 > b.width) lx = e.clientX - b.left - ct.offsetWidth - 12;
+  // One span for every area, so slopes compare from district to district.
+  SPAN = d3.max([...TR], ([d, a]) => d3.max(a, r => r.share) - d3.min(a, r => r.share)) + .014;
+}
+const p1 = v => (v * 100).toFixed(1) + '%', g1 = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+const HEAD = '"Barlow Semi Condensed",Barlow,sans-serif';
+
+function trend() {
+  document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+  $('ctip').style.display = 'none';
+  const w = $('chart').parentNode.clientWidth, f = Math.max(.72, Math.min(1, w / 800));
+  const c = {w, f, narrow: w < 560, px: n => (n * f).toFixed(1) + 'px', rows: TR.get(sel)};
+  c.AX = `500 ${c.px(20)} Barlow,sans-serif`; c.NAME = `500 ${c.px(21)} Barlow,sans-serif`;
+  c.NUM = `600 ${c.px(24)} ${HEAD}`; c.KEY = `600 ${c.px(29)} ${HEAD}`;
+  (c.rows[0].gap === null ? blankChart : view === 'share' ? shareChart : gapChart)(c);
+  fitTitle();
+}
+// The title runs the full width of the chart. If it is only a little too long for one line, it shrinks to fit.
+function fitTitle() {
+  const t = $('ctitle'); t.style.fontSize = ''; t.style.whiteSpace = 'nowrap';
+  const r = document.createRange(); r.selectNodeContents(t);
+  const base = parseFloat(getComputedStyle(t).fontSize), size = Math.floor(base * t.clientWidth / r.getBoundingClientRect().width * 10) / 10 - .1;
+  if (size < base && size >= 26) t.style.fontSize = size + 'px';
+  t.style.whiteSpace = '';
+}
+function svgBase(w, h) {
+  const s = d3.select($('chart')).attr('width', w).attr('height', h).attr('viewBox', `0 0 ${w} ${h}`);
+  s.selectAll('*').remove(); return s;
+}
+function txt(s, x, y, t, font, fill = 'var(--ink)', anchor = 'start') {
+  return s.append('text').style('font', font).attr('x', x).attr('y', y).attr('fill', fill).attr('text-anchor', anchor).text(t);
+}
+function hits(s, rows, x, step, h, html) {
+  const el = $('chart'), ct = $('ctip');
+  s.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(r.year) - step / 2).attr('y', 0).attr('width', step).attr('height', h).attr('fill', 'transparent')
+    .on('pointermove', (e, r) => {
+      const b = el.parentNode.getBoundingClientRect(); ct.innerHTML = html(r); ct.style.display = 'block';
+      let lx = e.clientX - b.left + 12; if (lx + ct.offsetWidth > b.width) lx = e.clientX - b.left - ct.offsetWidth - 12;
       ct.style.left = Math.max(2, lx) + 'px'; ct.style.top = Math.max(2, e.clientY - b.top - 40) + 'px';
     }).on('pointerleave', () => { ct.style.display = 'none'; });
 }
 
+// For a district with no owner-majority precincts (District 9): empty axes with a note in the middle.
+function blankChart({w, f, AX, KEY}) {
+  const share = view === 'share';
+  $('ctitle').textContent = share ? `Share of CD ${sel} votes from renter-majority precincts` : `CD ${sel}’s midterm turnout gap between owner and renter precincts`;
+  $('csub').textContent = share ? `Share of District ${sel} ballots cast, November elections, 2002 to 2026` : 'Owner-majority precincts’ turnout minus renter-majority precincts’, in percentage points, midterm elections, 2002 to 2026';
+  $('cnote').textContent = 'Renter-majority: more than half of occupied homes are rented.';
+  const m = {l: 18 * f, r: 18 * f, t: 14, b: 40 * f}, h = Math.round(Math.min(Math.max(w * .5, 300), 440)), s = svgBase(w, h);
+  const x = d3.scaleLinear([2002, 2026], [m.l + 26 * f, w - m.r - 26 * f]), cy = (m.t + h - m.b) / 2;
+  d3.range(5).forEach(i => { const y = m.t + (h - m.b - m.t) * i / 4; s.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y).attr('y2', y).attr('stroke', 'var(--rule)').attr('stroke-width', 1.5); });
+  d3.range(2002, 2027, 4).forEach(v => txt(s, x(v), h - 8, v, AX, 'var(--mut)', 'middle'));
+  const L = w < 560 ? ['All precincts in', `District ${sel} are`, 'renter-majority,', ...(share ? ['so there is no', 'share to compare'] : ['so there is no', 'gap to show'])]
+    : [`All precincts in District ${sel} are renter-majority,`, share ? 'so there is no share to compare' : 'so there is no gap to show'];
+  const lh = 36 * f, g = s.append('g'), t = L.map((l, i) => txt(g, w / 2, cy + (i - (L.length - 1) / 2) * lh, l, KEY, 'var(--ink)', 'middle').attr('dy', '.34em'));
+  const tw = d3.max(t, q => q.node().getComputedTextLength()) + 36 * f, th = L.length * lh + 24 * f;
+  g.insert('rect', 'text').attr('x', (w - tw) / 2).attr('y', cy - th / 2).attr('width', tw).attr('height', th).attr('fill', 'var(--bg)');
+}
+
+function shareChart({w, f, narrow, px, rows, AX, NAME, KEY}) {
+  const val = r => r.share;
+  const a = val(rows[0]), z = val(rows[rows.length - 1]), up = +p1(z).slice(0, -1) - +p1(a).slice(0, -1);
+  $('ctitle').textContent = !sel ? 'Two-thirds of LA votes now come from renter-majority precincts'
+    : `Renter-majority precincts cast ${p1(z)} of CD ${sel} votes, ${up > 0 ? 'up' : 'down'} from ${p1(a)} in 2002`;
+  $('csub').textContent = `Share of ${sel ? `District ${sel}` : 'LA'} ballots cast, November elections, 2002 to 2026. Filled dots: presidential years. Open dots: midterms.`;
+  $('cnote').textContent = 'Renter-majority: more than half of occupied homes are rented.';
+  const m = {l: 58 * f, r: 92 * f, t: 14, b: 40 * f}, h = Math.round(Math.min(Math.max(w * .5, 300), 440));
+  const s = svgBase(w, h), x = d3.scaleLinear([2002, 2026], [m.l + 18 * f, w - m.r]);
+  const lo = d3.min(rows, val), hi = d3.max(rows, val);
+  let y0 = (lo + hi) / 2 - SPAN / 2; if (y0 + SPAN > 1) y0 = 1 - SPAN; if (y0 < 0) y0 = 0;
+  const y = d3.scaleLinear([y0, y0 + SPAN], [h - m.b, m.t]);
+  const tk = d3.range(Math.ceil(y0 * 50 - 1e-9), Math.floor((y0 + SPAN) * 50 + 1e-9) + 1).map(v => v / 50);
+  s.append('g').selectAll('line').data(tk).join('line').attr('x1', m.l).attr('x2', w - m.r + 18 * f).attr('y1', y).attr('y2', y).attr('stroke', 'var(--rule)').attr('stroke-width', 1.5);
+  tk.forEach(v => txt(s, m.l - 10, y(v), pct(v), AX, 'var(--mut)', 'end').attr('dy', '.32em'));
+  d3.range(2002, 2027, 4).forEach(v => txt(s, x(v), h - 8, v, AX, 'var(--mut)', 'middle'));
+  const mx = d3.mean(rows, r => r.year), my = d3.mean(rows, val), k = d3.sum(rows, r => (r.year - mx) * (val(r) - my)) / d3.sum(rows, r => (r.year - mx) ** 2);
+  const fit = t => my + k * (t - mx), C = '#1f5a96';
+  s.append('line').attr('x1', x(2002)).attr('x2', x(2026)).attr('y1', y(fit(2002))).attr('y2', y(fit(2026))).attr('stroke', C).attr('stroke-width', 4 * f).attr('stroke-linecap', 'round');
+  s.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r.year)).attr('cy', r => y(val(r))).attr('r', 7 * f)
+    .attr('fill', r => r.pres ? C : 'var(--bg)').attr('stroke', C).attr('stroke-width', 3 * f);
+  // 2002 value: beside its dot, moved away from the trend line when the two are close.
+  let ya = y(val(rows[0])); const ta = y(fit(2003.5));
+  if (Math.abs(ya - ta) < 26 * f) ya = ta + (ya >= y(fit(2002)) ? 30 : -30) * f;
+  txt(s, x(2002) + 15 * f, ya, p1(a), KEY).attr('dy', '.34em');
+  txt(s, x(2026) + 15 * f, y(z), p1(z), KEY).attr('dy', '.34em');
+  // "Trend" goes in the clearest spot next to the line.
+  let best = null;
+  for (let t = 2009; t <= 2023; t += .5) for (const side of [1, -1]) {
+    const cx = x(t), cy = y(fit(t)) + side * 24 * f + side * Math.abs(y(fit(t + 1)) - y(fit(t - 1)));
+    if (cy > h - m.b - 8 || cy < m.t + 8) continue;
+    const q = d3.min(rows, r => Math.hypot(Math.max(0, Math.abs(x(r.year) - cx) - 26 * f), y(val(r)) - cy));
+    if (!best || Math.min(q, 40) > best.q + .5) best = {q: Math.min(q, 40), cx, cy};
+  }
+  if (best) txt(s, best.cx, best.cy, 'Trend', NAME, 'var(--ink)', 'middle').attr('dy', '.34em');
+  hits(s, rows, x, x(2004) - x(2002), h, r => `<h4>${r.year} ${r.pres ? 'presidential' : 'midterm'}</h4>` + rowsT([['Renter-majority share', p1(r.share)], ['Renter-majority ballots', num(r.rb)], ['Owner-majority ballots', num(r.ob)]]));
+}
+
+function gapChart({w, f, narrow, px, rows: all, AX, NAME, NUM, KEY}) {
+  const rows = all.filter(r => !r.pres), a = rows[0], z = rows[rows.length - 1], B = '#1f5a96', O = '#cc7d12';
+  const where = sel ? `CD ${sel}` : 'LA', cnt = [P.filter(r => (!sel || r.d === sel) && r.rs <= .5).length, P.filter(r => (!sel || r.d === sel) && r.rs > .5).length];
+  const dir = Math.abs(z.gap - a.gap) < .5 ? 'held steady' : Math.abs(z.gap) < Math.abs(a.gap) ? 'narrowed' : 'widened';
+  $('ctitle').textContent = a.gap > 0 && z.gap > 0 ? `${where}’s midterm turnout gap between owner and renter precincts ${dir}${dir === 'held steady' ? '' : ` from ${g1(a.gap)} points to ${g1(z.gap)}`}`
+    : `${where}’s midterm turnout gap between owner and renter precincts went from ${g1(a.gap)} points to ${g1(z.gap)}`;
+  $('csub').textContent = `Owner-majority precincts’ turnout minus renter-majority precincts’, in percentage points, midterm elections, 2002 to 2026`;
+  const neg = rows.some(r => r.gap < 0);
+  $('cnote').textContent = `Turnout = ballots cast as a share of registered voters. ${sel ? `District ${sel} has ${cnt[0]} owner-majority and ${cnt[1]} renter-majority precincts.` : ''}${neg ? ' Below zero: renter-majority precincts had higher turnout.' : ''}`;
+  const m = {l: 58 * f, r: (narrow ? 62 : 172) * f, t: 14, b: 40 * f}, hb = Math.round(Math.min(Math.max(w * .32, 200), 270)), hl = Math.round(Math.min(Math.max(w * .3, 190), 240));
+  const top = hb + 84 * f, h = Math.round(top + hl + m.b), s = svgBase(w, h);
+  const x = d3.scalePoint(rows.map(r => r.year), [m.l + 44 * f, w - m.r]).padding(0), step = x(2006) - x(2002), bw = step * .82;
+  {
+    const y = d3.scaleLinear([Math.min(0, d3.min(rows, r => r.gap)), Math.max(0, d3.max(rows, r => r.gap))], [hb - (neg ? 34 * f : 0), m.t + 30 * f]);
+    s.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(r.year) - bw / 2).attr('width', bw).attr('y', r => y(Math.max(0, r.gap))).attr('height', r => Math.abs(y(r.gap) - y(0))).attr('fill', r => r.year === 2026 ? '#3f8f4f' : '#91a5b9');
+    s.append('line').attr('x1', x(2002) - bw / 2 - 10 * f).attr('x2', x(2026) + bw / 2 + 10 * f).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--line)').attr('stroke-width', 1.5);
+    rows.forEach(r => {
+      const end = r === a || r === z;
+      txt(s, x(r.year), r.gap < 0 ? y(r.gap) + (end ? 28 : 25) * f : y(r.gap) - 9 * f, g1(r.gap), end ? KEY : NUM, 'var(--ink)', 'middle');
+      txt(s, x(r.year), hb + 26 * f, r.year, NUM, 'var(--ink)', 'middle');
+    });
+    txt(s, 0, hb + 68 * f, 'Turnout of registered voters', NUM);
+    if (narrow) { const t = txt(s, 0, hb + 88 * f, '', AX); t.append('tspan').attr('fill', O).text('● '); t.append('tspan').text('Owner-majority   '); t.append('tspan').attr('fill', B).text(' ● '); t.append('tspan').text('Renter-majority'); }
+  }
+  const S = [['own', O, 'Owner-majority'], ['rent', B, 'Renter-majority']];
+  const vals = S.flatMap(q => rows.map(r => r[q[0]])), y = d3.scaleLinear([Math.floor(d3.min(vals) * 10 - .3) / 10, Math.ceil(d3.max(vals) * 10 + .2) / 10], [top + hl - 8, top + (narrow ? 24 : 12) * f]);
+  const tk = d3.range(1, 5).map(v => v / 5).filter(v => v >= y.domain()[0] && v <= y.domain()[1]);
+  tk.forEach(v => { s.append('line').attr('x1', m.l).attr('x2', w - m.r + 14 * f).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', 'var(--rule)').attr('stroke-width', 1.5); txt(s, m.l - 10, y(v), pct(v), AX, 'var(--mut)', 'end').attr('dy', '.32em'); });
+  rows.forEach(r => txt(s, x(r.year), h - 8, r.year, AX, 'var(--mut)', 'middle'));
+  let ends = S.map(q => y(z[q[0]]));
+  const need = (narrow ? 27 : 50) * f;
+  if (ends.length > 1 && Math.abs(ends[0] - ends[1]) < need) { const mid = (ends[0] + ends[1]) / 2, sg = ends[0] <= ends[1] ? -1 : 1; ends = [mid + sg * need / 2, mid - sg * need / 2]; }
+  S.forEach(([key, c, name], i) => {
+    s.append('path').datum(rows).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 4 * f).attr('stroke-linejoin', 'round').attr('d', d3.line().x(r => x(r.year)).y(r => y(r[key])));
+    s.append('g').selectAll('circle').data(rows).join('circle').attr('cx', r => x(r.year)).attr('cy', r => y(r[key])).attr('r', 7 * f).attr('fill', c).attr('stroke', 'var(--bg)').attr('stroke-width', 3 * f);
+    const X = x(2026) + 16 * f;
+    txt(s, X, ends[i] + (narrow ? 8 : 3) * f, pct(z[key]), NUM);
+    if (!narrow) txt(s, X, ends[i] + 23 * f, name, NAME);
+  });
+  hits(s, rows, x, step, h, r => `<h4>${r.year} midterm turnout</h4>` + rowsT([['Owner-majority', p1(r.own)], ['Renter-majority', p1(r.rent)], ['Gap', g1(r.gap) + ' points']]));
+}
+$('views').onclick = e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; trend(); } };
 
 
 // ---------- controls ----------
@@ -434,7 +485,8 @@ $('dpick').onclick = e => { const b = e.target.closest('button'); if (b) select(
 window.addEventListener('hashchange', () => { const m = /^#cd-(\d+)$/.exec(location.hash); const d = m ? +m[1] : 0; if (d !== sel && d <= 15) setSel(d, true); });
 
 buildShells();
-Promise.all([fetch('topo.json').then(r => r.json()), fetch('data-reconciled.json').then(r => r.json())]).then(([t, dj]) => {
+Promise.all([fetch('topo.json').then(r => r.json()), fetch('data-reconciled.json').then(r => r.json()), fetch('trends.json').then(r => r.json())]).then(([t, dj, tj]) => {
+  loadTrends(tj);
   topo = t;
   const map = new Map(), nrs = dj.cols.indexOf('rs');
   for (const a of dj.rows) {
@@ -458,6 +510,7 @@ Promise.all([fetch('topo.json').then(r => r.json()), fetch('data-reconciled.json
   roMap.observe(MAPS[0].box);
   const roChart = new ResizeObserver(() => { const nw = $('chart').parentNode.clientWidth; if (Math.abs(nw - lastC) > 4) { lastC = nw; panel(); } });
   roChart.observe($('chart').parentNode);
+  if (document.fonts) document.fonts.ready.then(fitTitle);
 }).catch(err => { MAPS.forEach(m => { m.box.querySelector('.loading').textContent = 'The map data did not load: ' + err.message; }); });
 }
 </script>
